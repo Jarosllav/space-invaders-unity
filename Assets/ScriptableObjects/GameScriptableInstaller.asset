@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d52a2e73c1e86324c9c1e216a18a5f2e, type: 3}
+  m_Name: GameScriptableInstaller
+  m_EditorClassIdentifier: 
+  invaderManagerSettings:
+    width: 11
+    height: 5
+    layers: 0000000001000000010000000200000002000000
+  invaderFactorySettings:
+    invaderPrefabs:
+    - {fileID: 3877078659341316624, guid: 1e7e67e2542ab6d4d8ed75dafc8ee1e9, type: 3}
+    - {fileID: 137911176010706701, guid: 7411fa98141295d48ba9f5a982ebe76f, type: 3}
+    - {fileID: 5167668267738793096, guid: e484b07e02005dd46a94efd00ca0827d, type: 3}
+    - {fileID: 575716856596736135, guid: 392feef34d2ff314eaef714efb808fb4, type: 3}
+  tankSettings:
+    attackSpeed: 1
+    moveSpeed: 3
+    startLives: 3
+  gameInstallerSettings:
+    tankPrefab: {fileID: 351096082123439938, guid: f8d615052aa4f1c4fa966caaa0ee1ce1, type: 3}
