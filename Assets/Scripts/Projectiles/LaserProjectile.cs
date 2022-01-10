@@ -26,11 +26,11 @@ public class LaserProjectile : Projectile, IPoolable
         }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision) {
-        if(collision.gameObject.tag == "Invader") {
+    private void OnTriggerEnter2D(Collider2D other) {
+        if(other.gameObject.tag == "Invader") {
             this.originPool.Release(this);
 
-            Invader invader = collision.gameObject.GetComponent<Invader>();
+            Invader invader = other.gameObject.GetComponent<Invader>();
             LaserProjectile.onHitInvader?.Invoke(invader);
         }
     }

@@ -22,6 +22,8 @@ public class Tank : MonoBehaviour {
 
         this.setupStartPosition();
         this.lives = this.settings.startLives;
+
+        InvaderManager.onDestroyAllInvaders += onDestroyAllInvaders;
     }
 
     private void Update() {
@@ -78,6 +80,13 @@ public class Tank : MonoBehaviour {
     private void setupStartPosition() {
         Vector3 position = new Vector3(0f, -Camera.main.orthographicSize + 1f, 0f);
         transform.position = position;
+    }
+
+    private void onDestroyAllInvaders() {
+        LaserProjectile[] projectiles = GameObject.FindObjectsOfType<LaserProjectile>();
+        foreach(LaserProjectile projectile in projectiles) {
+            this.laserPool.Release(projectile);
+        }
     }
 
     [Serializable]

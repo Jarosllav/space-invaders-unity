@@ -6,13 +6,21 @@ using Zenject;
 
 public class InvaderManager : ITickable, IFixedTickable
 {
+    static public event Action onDestroyAllInvaders;
+    static public event Action<Invader> onDestroyInvader;
+
     private Settings settings;
     private Invader.Factory invaderFactory;
     private Transform invadersGroup;
     private List<Invader> invaders;
+    private float attackTimer;
 
-    public InvaderManager(Settings settings, Invader.Factory invaderFactory) {
+    private ObjectPool<MissileProjectile> missilePool;
+
+    public InvaderManager(Settings settings, Invader.Factory invaderFactory, MissileProjectile.Factory missileFactory, ObjectPool<MissileProjectile> missilePool) {
         this.settings = settings;
+        this.missilePool = missilePool;
+        this.missilePool.factory = missileFactory.Create;
         this.invaderFactory = invaderFactory;
         this.invadersGroup = this.createInvadersGroup();
     
@@ -22,8 +30,25 @@ public class InvaderManager : ITickable, IFixedTickable
         LaserProjectile.onHitInvader += this.onHitInvader;
     }
 
-    void ITickable.Tick() { }
-    void IFixedTickable.FixedTick() { }
+    void ITickable.Tick() {
+        if(!this.canShot()) {
+            this.attackTimer -= Time.deltaTime;
+        }
+        else {
+            this.attackTimer = this.settings.attackSpeed;
+
+            // Random invader
+            Invader invader = this.invaders[UnityEngine.Random.Range(0, this.invaders.Count)];
+            Vector3 misslePosition = invader.transform.position;
+
+            MissileProjectile missileProjectile = missilePool.Get();
+            missileProjectile.SetVelocity(Vector3.down * this.settings.missileSpeed);
+            missileProjectile.transform.position = misslePosition;
+        }
+    }
+    void IFixedTickable.FixedTick() {
+
+    }
 
     private void spawnInvadersFromSettings() {
         this.invaders = new List<Invader>();
@@ -61,14 +86,21 @@ public class InvaderManager : ITickable, IFixedTickable
         if(!this.invaders.Contains(invader))
             return;
         
+        InvaderManager.onDestroyInvader?.Invoke(invader);
         GameObject.Destroy(invader.gameObject);
         this.invaders.Remove(invader);
 
         if(this.invaders.Count <= 0) {
-            //TODO: clear active projectiles
             this.spawnInvadersFromSettings();
             this.setupStartPosition();
+            InvaderManager.onDestroyAllInvaders?.Invoke();
         }
+    }
+
+    private bool canShot() {
+        if(this.attackTimer <= 0f)
+            return true;
+        return false;
     }
 
     [Serializable]
@@ -76,5 +108,7 @@ public class InvaderManager : ITickable, IFixedTickable
         public int width;
         public int height;
         public InvaderType[] layers;
+        public float attackSpeed;
+        public float missileSpeed;
     }
 }

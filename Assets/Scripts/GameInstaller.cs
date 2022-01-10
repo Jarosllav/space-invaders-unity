@@ -30,8 +30,11 @@ public class GameInstaller : MonoInstaller
     private void installProjectiles() {
         Container.BindFactory<LaserProjectile, LaserProjectile.Factory>()
             .FromComponentInNewPrefab(this.settings.laserPrefab);
-
         Container.BindInstance(new ObjectPool<LaserProjectile>()).AsSingle();
+
+        Container.BindFactory<MissileProjectile, MissileProjectile.Factory>()
+            .FromComponentInNewPrefab(this.settings.missilePrefab);
+        Container.BindInstance(new ObjectPool<MissileProjectile>()).AsSingle();
     }
 
     private void installHelpers() {
@@ -43,5 +46,6 @@ public class GameInstaller : MonoInstaller
     public class Settings {
         public GameObject tankPrefab;
         public GameObject laserPrefab;
+        public GameObject missilePrefab;
     }
 }
