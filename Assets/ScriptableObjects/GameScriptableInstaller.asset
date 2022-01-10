@@ -23,8 +23,10 @@ MonoBehaviour:
     - {fileID: 5167668267738793096, guid: e484b07e02005dd46a94efd00ca0827d, type: 3}
     - {fileID: 575716856596736135, guid: 392feef34d2ff314eaef714efb808fb4, type: 3}
   tankSettings:
-    attackSpeed: 1
-    moveSpeed: 3
+    attackSpeed: 0.05
+    moveSpeed: 5
+    projectileSpeed: 8
     startLives: 3
   gameInstallerSettings:
     tankPrefab: {fileID: 351096082123439938, guid: f8d615052aa4f1c4fa966caaa0ee1ce1, type: 3}
+    laserPrefab: {fileID: 1536308740597105428, guid: 906f31c0062ad5249bb93d7c3a1a49d5, type: 3}

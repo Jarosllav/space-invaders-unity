@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2736494279037902090}
   - component: {fileID: 629988965597930062}
   - component: {fileID: -8864424945852665174}
+  - component: {fileID: 1196132694972030952}
   m_Layer: 0
   m_Name: MediumInvader
   m_TagString: Invader
@@ -143,3 +144,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   type: 1
+  rewardPoints: 0
+--- !u!50 &1196132694972030952
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137911176010706701}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4

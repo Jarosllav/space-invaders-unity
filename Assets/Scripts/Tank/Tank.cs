@@ -3,19 +3,31 @@ using UnityEngine;
 using Zenject;
 
 public class Tank : MonoBehaviour {
+    [SerializeField] private Transform projectilePosition;
+
     private Settings settings;
     private WorldHelper worldHelper;
     private float attackTimer = 0f;
     private float xVelocity = 0f;
+    private int lives = 0;
+
+    private ObjectPool<LaserProjectile> laserPool;
 
     [Inject]
-    public void Construct(Settings settings, WorldHelper worldHelper) {
+    public void Construct(Settings settings, WorldHelper worldHelper, LaserProjectile.Factory laserFactory, ObjectPool<LaserProjectile> laserPool) {
         this.settings = settings;
         this.worldHelper = worldHelper;
+        this.laserPool = laserPool;
+        this.laserPool.factory = laserFactory.Create;
+
         this.setupStartPosition();
+        this.lives = this.settings.startLives;
     }
 
     private void Update() {
+        if(!this.canShot())
+            this.attackTimer -= Time.deltaTime;
+
         this.handleInput();
     }
 
@@ -24,12 +36,19 @@ public class Tank : MonoBehaviour {
             this.applyVelocity();
     }
 
+    // Public methods
+    public int GetLives() { return this.lives; }
+
+    // Private methods
     private void applyVelocity() {
         Vector3 movement = new Vector3(this.xVelocity * Time.fixedDeltaTime, 0f, 0f);
         Vector3 position = transform.position + movement;
 
-        if(position.x < this.worldHelper.Left || position.x > this.worldHelper.Right)
-            return;
+        float halfWidth = GetComponent<SpriteRenderer>().bounds.size.x / 2f;
+        if(position.x < this.worldHelper.Left + halfWidth)
+            position.x = this.worldHelper.Left + halfWidth;
+        else if(position.x > this.worldHelper.Right - halfWidth)
+            position.x = this.worldHelper.Right - halfWidth;
 
         transform.position = position;
     }
@@ -37,6 +56,23 @@ public class Tank : MonoBehaviour {
     private void handleInput() {
         float horizontal = Input.GetAxis("Horizontal");
         this.xVelocity = horizontal * this.settings.moveSpeed;
+
+        if(this.canShot() && Input.GetButtonDown("Fire1")) {
+            this.shotProjectile();
+            this.attackTimer = this.settings.attackSpeed;
+        }
+    }
+
+    private bool canShot() {
+        if(this.attackTimer <= 0f)
+            return true;
+        return false;
+    }
+
+    private void shotProjectile() {
+        LaserProjectile laserProjectile = laserPool.Get();
+        laserProjectile.SetVelocity(Vector3.up * this.settings.projectileSpeed);
+        laserProjectile.transform.position = this.projectilePosition.position;
     }
 
     private void setupStartPosition() {
@@ -48,6 +84,7 @@ public class Tank : MonoBehaviour {
     public class Settings {
         public float attackSpeed;
         public float moveSpeed;
+        public float projectileSpeed;
         public int startLives;
     }    
 }

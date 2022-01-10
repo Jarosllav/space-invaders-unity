@@ -10,7 +10,8 @@ public class GameInstaller : MonoInstaller
     public override void InstallBindings() {
         this.installHelpers();
         this.installInvaders();
-        this.installTank();    
+        this.installTank();  
+        this.installProjectiles();  
     }
 
     private void installInvaders() {
@@ -22,9 +23,15 @@ public class GameInstaller : MonoInstaller
     private void installTank() {
         Container.Bind<Tank>()
             .FromComponentInNewPrefab(this.settings.tankPrefab)
-            //.FromNewComponentOnNewPrefab(this.settings.tankPrefab)
             .WithGameObjectName("Tank")
             .AsSingle();
+    }
+
+    private void installProjectiles() {
+        Container.BindFactory<LaserProjectile, LaserProjectile.Factory>()
+            .FromComponentInNewPrefab(this.settings.laserPrefab);
+
+        Container.BindInstance(new ObjectPool<LaserProjectile>()).AsSingle();
     }
 
     private void installHelpers() {
@@ -35,5 +42,6 @@ public class GameInstaller : MonoInstaller
     [Serializable]
     public class Settings {
         public GameObject tankPrefab;
+        public GameObject laserPrefab;
     }
 }
