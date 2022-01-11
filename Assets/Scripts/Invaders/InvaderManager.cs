@@ -111,6 +111,7 @@ public class InvaderManager : ITickable
 
         if(this.invaders.Count <= 0) {
             this.spawnInvadersFromSettings();
+            this.clearAllMissiles();
             this.setupStartPosition();
             InvaderManager.onDestroyAllInvaders?.Invoke();
         }
@@ -132,6 +133,13 @@ public class InvaderManager : ITickable
         MissileProjectile missileProjectile = missilePool.Get();
         missileProjectile.SetVelocity(Vector3.down * this.settings.missileSpeed);
         missileProjectile.transform.position = misslePosition;
+    }
+
+    private void clearAllMissiles() {
+        MissileProjectile[] projectiles = GameObject.FindObjectsOfType<MissileProjectile>();
+        foreach(MissileProjectile projectile in projectiles) {
+            this.missilePool.Release(projectile);
+        }
     }
 
     [Serializable]
