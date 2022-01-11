@@ -1080,6 +1080,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b81ae049fed3bf42918ba87909e7960, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  scoreText: {fileID: 1508418449}
 --- !u!114 &1755786382
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -4,21 +4,24 @@ using UnityEngine;
 using Assert = UnityEngine.Assertions.Assert;
 using Zenject;
 
-public class InvaderManager : ITickable, IFixedTickable
+public class InvaderManager : ITickable
 {
     static public event Action onDestroyAllInvaders;
     static public event Action<Invader> onDestroyInvader;
 
     private Settings settings;
     private Invader.Factory invaderFactory;
+    private ObjectPool<MissileProjectile> missilePool;
+    private WorldHelper worldHelper;
+
     private Transform invadersGroup;
     private List<Invader> invaders;
     private float attackTimer;
+    private Vector3 direction = Vector2.right;
 
-    private ObjectPool<MissileProjectile> missilePool;
-
-    public InvaderManager(Settings settings, Invader.Factory invaderFactory, MissileProjectile.Factory missileFactory, ObjectPool<MissileProjectile> missilePool) {
+    public InvaderManager(Settings settings, WorldHelper worldHelper, Invader.Factory invaderFactory, MissileProjectile.Factory missileFactory, ObjectPool<MissileProjectile> missilePool) {
         this.settings = settings;
+        this.worldHelper = worldHelper;
         this.missilePool = missilePool;
         this.missilePool.factory = missileFactory.Create;
         this.invaderFactory = invaderFactory;
@@ -36,18 +39,34 @@ public class InvaderManager : ITickable, IFixedTickable
         }
         else {
             this.attackTimer = this.settings.attackSpeed;
+            this.shotProjectileFromRandomInvader();
+        }
 
-            // Random invader
-            Invader invader = this.invaders[UnityEngine.Random.Range(0, this.invaders.Count)];
-            Vector3 misslePosition = invader.transform.position;
+        this.updateMovement();
+    }
 
-            MissileProjectile missileProjectile = missilePool.Get();
-            missileProjectile.SetVelocity(Vector3.down * this.settings.missileSpeed);
-            missileProjectile.transform.position = misslePosition;
+    private void updateMovement() {
+        Vector3 movement = this.direction * this.settings.invadersSpeed * Time.deltaTime;
+
+        foreach(Invader invader in this.invaders) {
+            invader.transform.position += movement;
+
+            Vector3 position = invader.transform.position;
+            if(direction == Vector3.right && position.x > this.worldHelper. Right) {
+                direction = Vector3.left;
+                this.moveDown();
+            }
+            if(direction == Vector3.left && position.x < this.worldHelper.Left) {
+                direction = Vector3.right;
+                this.moveDown();
+            }
         }
     }
-    void IFixedTickable.FixedTick() {
 
+    private void moveDown() {
+        foreach(Invader invader in this.invaders) {
+            invader.transform.Translate(Vector3.down * 0.25f);
+        }
     }
 
     private void spawnInvadersFromSettings() {
@@ -103,6 +122,18 @@ public class InvaderManager : ITickable, IFixedTickable
         return false;
     }
 
+    private void shotProjectileFromRandomInvader() {
+        Invader invader = this.invaders[UnityEngine.Random.Range(0, this.invaders.Count)];
+        this.shotProjectileFromInvader(invader);
+    }
+
+    private void shotProjectileFromInvader(Invader invader) {
+        Vector3 misslePosition = invader.transform.position;
+        MissileProjectile missileProjectile = missilePool.Get();
+        missileProjectile.SetVelocity(Vector3.down * this.settings.missileSpeed);
+        missileProjectile.transform.position = misslePosition;
+    }
+
     [Serializable]
     public class Settings {
         public int width;
@@ -110,5 +141,6 @@ public class InvaderManager : ITickable, IFixedTickable
         public InvaderType[] layers;
         public float attackSpeed;
         public float missileSpeed;
+        public float invadersSpeed;
     }
 }

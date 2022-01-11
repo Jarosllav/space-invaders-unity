@@ -26,6 +26,9 @@ public class MissileProjectile : Projectile, IPoolable
 
     private void OnTriggerEnter2D(Collider2D other) {
         if(other.gameObject.tag == "Player") {
+            Tank tank = other.GetComponent<Tank>();
+            tank.Hit();
+
             this.originPool.Release(this);
         }
     }

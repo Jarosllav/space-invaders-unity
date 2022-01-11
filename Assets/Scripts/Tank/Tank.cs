@@ -3,6 +3,9 @@ using UnityEngine;
 using Zenject;
 
 public class Tank : MonoBehaviour {
+    static public event Action onHit;
+    static public event Action onDestroy;
+
     [SerializeField] private Transform projectilePosition;
 
     private Settings settings;
@@ -39,6 +42,15 @@ public class Tank : MonoBehaviour {
     }
 
     // Public methods
+    public void Hit() {
+        this.lives -= 1;
+
+        if(this.lives <= 0) {
+            Tank.onDestroy?.Invoke();
+        }
+        Tank.onHit?.Invoke();
+    }
+
     public int GetLives() { return this.lives; }
 
     // Private methods

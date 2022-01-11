@@ -144,7 +144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   type: 0
-  rewardPoints: 0
+  rewardPoints: 30
 --- !u!50 &1729841489367906635
 Rigidbody2D:
   serializedVersion: 4

@@ -16,6 +16,9 @@ MonoBehaviour:
     width: 11
     height: 5
     layers: 0000000001000000010000000200000002000000
+    attackSpeed: 3
+    missileSpeed: 5
+    invadersSpeed: 1
   invaderFactorySettings:
     invaderPrefabs:
     - {fileID: 3877078659341316624, guid: 1e7e67e2542ab6d4d8ed75dafc8ee1e9, type: 3}
@@ -30,3 +33,4 @@ MonoBehaviour:
   gameInstallerSettings:
     tankPrefab: {fileID: 351096082123439938, guid: f8d615052aa4f1c4fa966caaa0ee1ce1, type: 3}
     laserPrefab: {fileID: 1536308740597105428, guid: 906f31c0062ad5249bb93d7c3a1a49d5, type: 3}
+    missilePrefab: {fileID: 6401422528979009425, guid: 9a9f875db2ff26f499477f38d05b67eb, type: 3}
