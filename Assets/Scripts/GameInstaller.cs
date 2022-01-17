@@ -12,6 +12,7 @@ public class GameInstaller : MonoInstaller
         this.installInvaders();
         this.installTank();  
         this.installProjectiles();  
+        this.installGameStates();
     }
 
     private void installInvaders() {
@@ -40,6 +41,11 @@ public class GameInstaller : MonoInstaller
     private void installHelpers() {
         Container.Bind<Camera>().WithId("MainCamera").FromInstance(Camera.main);
         Container.Bind<WorldHelper>().AsSingle();
+    }
+
+    private void installGameStates() {
+        Container.Bind<StateMachine>().AsSingle();
+        Container.Bind<GameStateFactory>().AsSingle();
     }
 
     [Serializable]
