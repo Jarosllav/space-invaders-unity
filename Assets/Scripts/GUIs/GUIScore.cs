@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GUIScore : MonoBehaviour
+public class GUIScore : GUIMenu
 {
     [SerializeField] private TMPro.TextMeshProUGUI scoreText;
     private int points;

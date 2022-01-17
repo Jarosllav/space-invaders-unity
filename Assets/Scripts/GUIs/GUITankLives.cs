@@ -5,7 +5,7 @@ using UnityEngine;
 
 using Zenject;
 
-public class GUITankLives : MonoBehaviour
+public class GUITankLives : GUIMenu
 {
     [SerializeField] private GameObject liveIconPrefab;
     [SerializeField] private TMPro.TextMeshProUGUI text;
