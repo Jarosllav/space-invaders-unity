@@ -46,6 +46,13 @@ public class GameInstaller : MonoInstaller
     private void installGameStates() {
         Container.Bind<StateMachine>().AsSingle();
         Container.Bind<GameStateFactory>().AsSingle();
+
+        Container.BindInterfacesAndSelfTo<MainMenuState>().AsSingle();
+        Container.BindInterfacesAndSelfTo<GameplayState>().AsSingle();
+        Container.BindInterfacesAndSelfTo<GameoverState>().AsSingle();
+        Container.BindFactory<MainMenuState, MainMenuState.Factory>().WhenInjectedInto<GameStateFactory>();
+        Container.BindFactory<GameplayState, GameplayState.Factory>().WhenInjectedInto<GameStateFactory>();
+        Container.BindFactory<GameoverState, GameoverState.Factory>().WhenInjectedInto<GameStateFactory>();
     }
 
     [Serializable]

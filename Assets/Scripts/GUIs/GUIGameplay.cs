@@ -13,7 +13,6 @@ public class GUIGameplay : GUIMenu
 
     private Tank playerTank;
 
-    private int points;
     private List<GameObject> icons;
 
     [Inject]
@@ -22,16 +21,17 @@ public class GUIGameplay : GUIMenu
     }
 
     private void Awake() {
-        this.setupScoreAndLivesText();
-        this.createLiveIcons();
-
-        InvaderManager.onDestroyInvader += this.onDestroyInvader;    
+        Tank.onChangeScore += this.onChangeScore;    
         Tank.onHit += this.onHit;
     }
 
+    public void Initialize() {
+        this.setupScoreAndLivesText();
+        this.createLiveIcons();
+    }
+
     private void setupScoreAndLivesText() {
-        this.points = 0;
-        this.scoreText.SetText(string.Format("{0, 0:D4}", this.points));
+        this.scoreText.SetText("0000");
         this.livesText.SetText(this.playerTank.GetLives().ToString());
     }
 
@@ -45,9 +45,8 @@ public class GUIGameplay : GUIMenu
         }
     }
 
-    private void onDestroyInvader(Invader invader) {
-        this.points += invader.rewardPoints;
-        this.scoreText.SetText(string.Format("{0, 0:D4}", this.points));
+    private void onChangeScore(int score) {
+        this.scoreText.SetText(string.Format("{0, 0:D4}", score));
     }
 
     private void onHit() {

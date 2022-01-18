@@ -5,16 +5,20 @@ using Zenject;
 public class Tank : MonoBehaviour {
     static public event Action onHit;
     static public event Action onDestroy;
+    static public event Action<int> onChangeScore;
+
+    public bool isHandleInput = false;
 
     [SerializeField] private Transform projectilePosition;
 
     private Settings settings;
     private WorldHelper worldHelper;
+    private ObjectPool<LaserProjectile> laserPool;
+
     private float attackTimer = 0f;
     private float xVelocity = 0f;
     private int lives = 0;
-
-    private ObjectPool<LaserProjectile> laserPool;
+    private int score = 0;
 
     [Inject]
     public void Construct(Settings settings, WorldHelper worldHelper, LaserProjectile.Factory laserFactory, ObjectPool<LaserProjectile> laserPool) {
@@ -23,17 +27,18 @@ public class Tank : MonoBehaviour {
         this.laserPool = laserPool;
         this.laserPool.factory = laserFactory.Create;
 
-        this.setupStartPosition();
         this.lives = this.settings.startLives;
 
-        InvaderManager.onDestroyAllInvaders += onDestroyAllInvaders;
+        InvaderManager.onDestroyInvader += this.onDestroyInvader;
+        InvaderManager.onDestroyAllInvaders += this.onDestroyAllInvaders;
     }
 
     private void Update() {
         if(!this.canShot())
             this.attackTimer -= Time.deltaTime;
 
-        this.handleInput();
+        if(this.isHandleInput)
+            this.handleInput();
     }
 
     private void FixedUpdate() {
@@ -42,6 +47,11 @@ public class Tank : MonoBehaviour {
     }
 
     // Public methods
+    public void Reset() {
+        this.lives = this.settings.startLives;
+        this.score = 0;
+    }
+
     public void Hit() {
         this.lives -= 1;
 
@@ -52,6 +62,8 @@ public class Tank : MonoBehaviour {
     }
 
     public int GetLives() { return this.lives; }
+
+    public int GetScore() { return this.score; }
 
     // Private methods
     private void applyVelocity() {
@@ -89,9 +101,9 @@ public class Tank : MonoBehaviour {
         laserProjectile.transform.position = this.projectilePosition.position;
     }
 
-    private void setupStartPosition() {
-        Vector3 position = new Vector3(0f, -Camera.main.orthographicSize + 1f, 0f);
-        transform.position = position;
+    private void onDestroyInvader(Invader invader) {
+        this.score += invader.rewardPoints;
+        Tank.onChangeScore?.Invoke(this.score);
     }
 
     private void onDestroyAllInvaders() {

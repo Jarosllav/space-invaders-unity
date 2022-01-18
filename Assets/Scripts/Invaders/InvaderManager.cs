@@ -4,7 +4,7 @@ using UnityEngine;
 using Assert = UnityEngine.Assertions.Assert;
 using Zenject;
 
-public class InvaderManager : ITickable
+public class InvaderManager
 {
     static public event Action onDestroyAllInvaders;
     static public event Action<Invader> onDestroyInvader;
@@ -27,13 +27,16 @@ public class InvaderManager : ITickable
         this.invaderFactory = invaderFactory;
         this.invadersGroup = this.createInvadersGroup();
     
-        this.spawnInvadersFromSettings();
-        this.setupStartPosition();
-    
         LaserProjectile.onHitInvader += this.onHitInvader;
     }
 
-    void ITickable.Tick() {
+    public void CreateInvaders() {
+        this.clearInvadersList();
+        this.spawnInvadersFromSettings();
+        this.setupStartPosition();
+    }
+
+    public void Update() {
         if(!this.canShot()) {
             this.attackTimer -= Time.deltaTime;
         }
@@ -70,8 +73,6 @@ public class InvaderManager : ITickable
     }
 
     private void spawnInvadersFromSettings() {
-        this.invaders = new List<Invader>();
-
         for(int y = 0; y < this.settings.height; ++y) {
             InvaderType invaderType = this.getInvaderTypeLayer(this.settings.height - 1 - y);
             for(int x = 0; x < this.settings.width; ++x) {
@@ -94,6 +95,18 @@ public class InvaderManager : ITickable
     private Transform createInvadersGroup() {
         GameObject groupObject = new GameObject("Invaders");
         return groupObject.transform;
+    }
+
+    private void clearInvadersList() {
+        if(this.invaders != null) {
+            for(int i = this.invaders.Count - 1; i >= 0; --i) {
+                GameObject.Destroy(this.invaders[i].gameObject);
+            }
+            this.invaders.Clear();
+        }
+        else {
+            this.invaders = new List<Invader>();
+        }
     }
 
     private InvaderType getInvaderTypeLayer(int y) {
