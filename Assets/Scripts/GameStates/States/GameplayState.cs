@@ -20,6 +20,7 @@ public class GameplayState : GameState {
         menu?.Show();
 
         Tank.onHit += this.onPlayerHit;
+        Tank.onHitInvader += this.onPlayerHitInvader;
     }
 
     public override void Exit() {
@@ -28,6 +29,7 @@ public class GameplayState : GameState {
 
         this.playerTank.isHandleInput = false;
         Tank.onHit -= this.onPlayerHit;
+        Tank.onHitInvader -= this.onPlayerHitInvader;
     }
 
     public override void Update() { 
@@ -51,6 +53,10 @@ public class GameplayState : GameState {
         if(this.playerTank.GetLives() <= 0) {
             this.stateMachine.ChangeState(States.GAMEOVER);
         }
+    }
+
+    private void onPlayerHitInvader() {
+        this.stateMachine.ChangeState(States.GAMEOVER);
     }
 
     public class Factory : PlaceholderFactory<GameplayState> {}

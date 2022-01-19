@@ -4,6 +4,7 @@ using Zenject;
 
 public class Tank : MonoBehaviour {
     static public event Action onHit;
+    static public event Action onHitInvader;
     static public event Action onDestroy;
     static public event Action<int> onChangeScore;
 
@@ -44,6 +45,12 @@ public class Tank : MonoBehaviour {
     private void FixedUpdate() {
         if(this.xVelocity != 0f)         
             this.applyVelocity();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other) {
+        if(other.tag == "Invader") {
+            Tank.onHitInvader?.Invoke();
+        }
     }
 
     // Public methods
