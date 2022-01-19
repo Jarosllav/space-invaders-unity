@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d52a2e73c1e86324c9c1e216a18a5f2e, type: 3}
   m_Name: GameScriptableInstaller
   m_EditorClassIdentifier: 
+  mysteryInvaderSettings:
+    speed: 3
+    respawnTime: 5
   invaderManagerSettings:
     width: 11
     height: 5
@@ -19,6 +22,8 @@ MonoBehaviour:
     attackSpeed: 3
     missileSpeed: 5
     invadersSpeed: 1
+    mysterySpeed: 3
+    mysteryRespawnTime: 5
   invaderFactorySettings:
     invaderPrefabs:
     - {fileID: 3877078659341316624, guid: 1e7e67e2542ab6d4d8ed75dafc8ee1e9, type: 3}

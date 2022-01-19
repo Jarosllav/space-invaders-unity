@@ -19,6 +19,7 @@ public class GameInstaller : MonoInstaller
         Container.BindInterfacesAndSelfTo<InvaderManager>().AsSingle();
         Container.BindFactory<InvaderType, Invader, Invader.Factory>()
             .FromFactory<Invader.TypeFactory>();
+        Container.Bind<MysteryInvader>().AsSingle();
     }
 
     private void installTank() {

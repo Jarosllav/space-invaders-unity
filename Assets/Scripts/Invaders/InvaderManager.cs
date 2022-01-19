@@ -16,16 +16,20 @@ public class InvaderManager
 
     private Transform invadersGroup;
     private List<Invader> invaders;
+    private MysteryInvader mysteryInvader;
     private float attackTimer;
     private Vector3 direction = Vector2.right;
 
-    public InvaderManager(Settings settings, WorldHelper worldHelper, Invader.Factory invaderFactory, MissileProjectile.Factory missileFactory, ObjectPool<MissileProjectile> missilePool) {
+    public InvaderManager(Settings settings, WorldHelper worldHelper, MysteryInvader mysteryInvader, Invader.Factory invaderFactory, MissileProjectile.Factory missileFactory, ObjectPool<MissileProjectile> missilePool) {
         this.settings = settings;
         this.worldHelper = worldHelper;
+        this.mysteryInvader = mysteryInvader;
         this.missilePool = missilePool;
-        this.missilePool.factory = missileFactory.Create;
         this.invaderFactory = invaderFactory;
+
+        this.missilePool.factory = missileFactory.Create;
         this.invadersGroup = this.createInvadersGroup();
+        this.mysteryInvader.invader = this.createMysteryInvader();
     
         LaserProjectile.onHitInvader += this.onHitInvader;
     }
@@ -46,6 +50,7 @@ public class InvaderManager
         }
 
         this.updateMovement();
+        this.mysteryInvader?.Update();
     }
 
     private void updateMovement() {
@@ -97,6 +102,12 @@ public class InvaderManager
         return groupObject.transform;
     }
 
+    private Invader createMysteryInvader() {
+        Invader mystery = this.invaderFactory.Create(InvaderType.Mystery);
+        mystery.gameObject.SetActive(false);
+        return mystery;
+    }
+
     private void clearInvadersList() {
         if(this.invaders != null) {
             for(int i = this.invaders.Count - 1; i >= 0; --i) {
@@ -115,6 +126,11 @@ public class InvaderManager
     }
 
     private void onHitInvader(Invader invader) {
+        if(invader == this.mysteryInvader.invader) {
+            this.onHitMysteryInvader();
+            return;
+        }
+
         if(!this.invaders.Contains(invader))
             return;
         
@@ -128,6 +144,11 @@ public class InvaderManager
             this.setupStartPosition();
             InvaderManager.onDestroyAllInvaders?.Invoke();
         }
+    }
+
+    private void onHitMysteryInvader() {
+        InvaderManager.onDestroyInvader?.Invoke(this.mysteryInvader.invader);
+        this.mysteryInvader.Unspawn();
     }
 
     private bool canShot() {
