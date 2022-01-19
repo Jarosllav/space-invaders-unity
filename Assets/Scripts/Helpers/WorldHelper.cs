@@ -9,26 +9,34 @@ public class WorldHelper {
     }
 
     public float Bottom {
-        get {return -Height; }
+        get {return -HalfHeight; }
     }
 
     public float Top {
-        get {return Height; }
+        get {return HalfHeight; }
     }
 
     public float Left {
-        get {return -Width; }
+        get {return -HalfWidth; }
     }
 
     public float Right {
-        get {return Width; }
+        get {return HalfWidth; }
     }
 
-    public float Height {
+    public float HalfHeight {
         get { return this.camera.orthographicSize; }
     }
 
-    public float Width {
+    public float HalfWidth {
         get { return this.camera.aspect * this.camera.orthographicSize; }
+    }
+
+    public float Height {
+        get { return this.HalfHeight * 2f; }
+    }
+
+    public float Width {
+        get { return this.HalfWidth * 2f; }
     }
 }
