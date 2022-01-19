@@ -61,5 +61,6 @@ public class GameInstaller : MonoInstaller
         public GameObject tankPrefab;
         public GameObject laserPrefab;
         public GameObject missilePrefab;
+        public GameObject bunkerPrefab;
     }
 }
