@@ -31,6 +31,9 @@ public class MissileProjectile : Projectile, IPoolable
 
             this.originPool.Release(this);
         }
+        else if(other.gameObject.tag == "Bunker") {
+            this.originPool.Release(this);
+        }
     }
 
     public void SetVelocity(Vector3 velocity) {

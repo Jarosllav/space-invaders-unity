@@ -10,6 +10,7 @@ public class GameScriptableInstaller : ScriptableObjectInstaller<GameScriptableI
     public InvaderManager.Settings invaderManagerSettings;
     public Invader.TypeFactory.Settings invaderFactorySettings;
     public Tank.Settings tankSettings;
+    public BunkerManager.Settings bunkersSettings;
     public GameInstaller.Settings gameInstallerSettings;
 
     public override void InstallBindings() {
@@ -18,6 +19,7 @@ public class GameScriptableInstaller : ScriptableObjectInstaller<GameScriptableI
         Container.BindInstance(this.invaderManagerSettings);
         Container.BindInstance(this.invaderFactorySettings);
         Container.BindInstance(this.tankSettings);
+        Container.BindInstance(this.bunkersSettings);
         Container.BindInstance(this.gameInstallerSettings);
     }
 }

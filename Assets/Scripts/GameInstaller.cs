@@ -27,6 +27,8 @@ public class GameInstaller : MonoInstaller
             .FromComponentInNewPrefab(this.settings.tankPrefab)
             .WithGameObjectName("Tank")
             .AsSingle();
+
+        Container.Bind<BunkerManager>().AsSingle();
     }
 
     private void installProjectiles() {
@@ -61,6 +63,5 @@ public class GameInstaller : MonoInstaller
         public GameObject tankPrefab;
         public GameObject laserPrefab;
         public GameObject missilePrefab;
-        public GameObject bunkerPrefab;
     }
 }

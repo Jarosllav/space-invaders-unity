@@ -5,11 +5,13 @@ public class GameplayState : GameState {
     private StateMachine stateMachine;
     private Tank playerTank;
     private InvaderManager invaderManager;
+    private BunkerManager bunkerManager;
 
-    public GameplayState(StateMachine stateMachine, Tank playerTank, InvaderManager invaderManager) {
+    public GameplayState(StateMachine stateMachine, Tank playerTank, InvaderManager invaderManager, BunkerManager bunkerManager) {
         this.stateMachine = stateMachine;
         this.playerTank = playerTank;
         this.invaderManager = invaderManager;
+        this.bunkerManager = bunkerManager;
     }
 
     public override void Start() {
@@ -42,6 +44,7 @@ public class GameplayState : GameState {
         this.playerTank.isHandleInput = true;
 
         this.invaderManager.CreateInvaders();
+        this.bunkerManager.CreateBunkers();
     }
 
     private void setupPlayerStartPosition() {

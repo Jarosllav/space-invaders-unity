@@ -33,6 +33,9 @@ public class LaserProjectile : Projectile, IPoolable
             Invader invader = other.gameObject.GetComponent<Invader>();
             LaserProjectile.onHitInvader?.Invoke(invader);
         }
+        else if(other.gameObject.tag == "Bunker") {
+            this.originPool.Release(this);
+        }
     }
 
     public void SetVelocity(Vector3 velocity) {
